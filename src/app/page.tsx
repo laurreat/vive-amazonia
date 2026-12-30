@@ -1,69 +1,181 @@
-import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight, Compass, Leaf, Sprout } from "lucide-react";
+import { AmazonHeroArt } from "@/components/sections/amazon-hero";
+import { SectionHeading } from "@/components/ui/section-heading";
+import { Reveal } from "@/components/ui/reveal";
+import { StrategicLineCard } from "@/components/cards/strategic-line-card";
+import { foundation } from "@/data/foundation";
+import { strategicLines } from "@/data/strategic-lines";
+import { projectsPendingNote } from "@/data/projects";
 
-export default function Home() {
+export default function HomePage() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <>
+      {/* Hero */}
+      <section className="relative overflow-hidden bg-pine text-white">
+        <AmazonHeroArt className="absolute inset-0 h-full w-full" />
+        <div className="absolute inset-0 bg-gradient-to-r from-pine/85 via-pine/55 to-transparent" />
+        <div className="relative mx-auto max-w-7xl px-4 py-24 sm:px-6 sm:py-32 lg:px-8 lg:py-40">
+          <Reveal>
+            <p className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-xs font-bold tracking-[0.18em] uppercase">
+              <Leaf size={14} aria-hidden className="text-selva" />
+              Florencia · Caquetá · Amazonía colombiana
+            </p>
+            <h1 className="font-display mt-6 max-w-3xl text-4xl leading-[1.05] font-extrabold tracking-tight text-balance sm:text-6xl">
+              {foundation.tagline}
+            </h1>
+            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-white/85 sm:text-xl">
+              {foundation.mission}
+            </p>
+            <div className="mt-9 flex flex-wrap gap-3">
+              <Link
+                href="/lineas-estrategicas"
+                className="inline-flex items-center gap-2 rounded-full bg-selva px-6 py-3.5 text-base font-bold text-pine transition-transform hover:-translate-y-0.5"
+              >
+                Conocer nuestras líneas
+                <ArrowRight size={18} aria-hidden />
+              </Link>
+              <Link
+                href="/nosotros"
+                className="inline-flex items-center gap-2 rounded-full border border-white/40 px-6 py-3.5 text-base font-bold text-white transition-colors hover:bg-white/10"
+              >
+                Quiénes somos
+              </Link>
+            </div>
+          </Reveal>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
+      </section>
+
+      {/* Propósito */}
+      <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+        <div className="grid gap-10 lg:grid-cols-[1fr_1.2fr] lg:gap-16">
+          <Reveal>
+            <SectionHeading
+              eyebrow="Nuestro propósito"
+              title="Innovación con raíces amazónicas"
+              description={foundation.purpose}
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+          </Reveal>
+          <div className="space-y-4">
+            {foundation.principles.slice(0, 3).map((p, i) => (
+              <Reveal key={p.title} delay={i * 0.08}>
+                <div className="flex gap-4 rounded-3xl border border-pine/10 bg-white p-6">
+                  <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-sand text-deep">
+                    <Sprout size={22} aria-hidden />
+                  </span>
+                  <div>
+                    <h3 className="font-display font-extrabold text-ink">{p.title}</h3>
+                    <p className="mt-1 text-stone-fva">{p.description}</p>
+                  </div>
+                </div>
+              </Reveal>
+            ))}
+            <Reveal delay={0.24}>
+              <Link
+                href="/nosotros"
+                className="inline-flex items-center gap-2 font-bold text-amazon hover:text-deep"
+              >
+                Ver misión, visión y valores
+                <ArrowRight size={18} aria-hidden />
+              </Link>
+            </Reveal>
+          </div>
         </div>
-      </main>
-    </div>
+      </section>
+
+      {/* Líneas estratégicas */}
+      <section className="bg-white py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <Reveal>
+            <SectionHeading
+              eyebrow="Líneas estratégicas"
+              title="Cinco ejes, un mismo territorio"
+              description="Los ejes del Plan Estratégico 2026–2046 (PE-001). Sus metas son compromisos de horizonte del plan, no resultados alcanzados."
+            />
+          </Reveal>
+          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {strategicLines.map((line, i) => (
+              <Reveal key={line.id} delay={(i % 3) * 0.08}>
+                <StrategicLineCard line={line} index={i} />
+              </Reveal>
+            ))}
+            <Reveal delay={0.16}>
+              <div className="flex h-full flex-col justify-between rounded-3xl bg-deep p-7 text-white">
+                <div>
+                  <Compass size={28} aria-hidden className="text-selva" />
+                  <h3 className="font-display mt-4 text-xl font-extrabold">Enfoque de trabajo</h3>
+                  <p className="mt-3 leading-relaxed text-white/80">
+                    Medir, reportar y ajustar: la teoría del cambio del plan conecta recursos,
+                    actividades y resultados para que cada acción tenga impacto verificable en
+                    docentes y estudiantes de la Amazonía.
+                  </p>
+                </div>
+                <Link
+                  href="/gestion-institucional"
+                  className="mt-6 inline-flex items-center gap-2 font-bold text-selva hover:text-white"
+                >
+                  Cómo nos gestionamos
+                  <ArrowRight size={18} aria-hidden />
+                </Link>
+              </div>
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
+      {/* Proyectos — pendiente documentado */}
+      <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+        <Reveal>
+          <SectionHeading
+            eyebrow="Proyectos y programas"
+            title="Portafolio en actualización"
+            description={projectsPendingNote}
+          />
+        </Reveal>
+        <Reveal delay={0.1}>
+          <div className="mt-8">
+            <Link
+              href="/proyectos"
+              className="inline-flex items-center gap-2 rounded-full bg-deep px-6 py-3 text-base font-bold text-white transition-transform hover:-translate-y-0.5"
+            >
+              Ir a proyectos y programas
+              <ArrowRight size={18} aria-hidden />
+            </Link>
+          </div>
+        </Reveal>
+      </section>
+
+      {/* CTA */}
+      <section className="bg-pine py-20 text-white">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <Reveal>
+            <div className="max-w-3xl">
+              <h2 className="font-display text-3xl font-extrabold tracking-tight text-balance sm:text-4xl">
+                Construyamos, desde la Amazonía, la educación que viene
+              </h2>
+              <p className="mt-4 text-lg leading-relaxed text-white/75">
+                Alianzas, proyectos y conversaciones institucionales: escríbanos y cuéntenos qué
+                quieren construir con nosotros.
+              </p>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <Link
+                  href="/contacto"
+                  className="inline-flex items-center gap-2 rounded-full bg-selva px-6 py-3.5 font-bold text-pine transition-transform hover:-translate-y-0.5"
+                >
+                  Contactar a la Fundación
+                  <ArrowRight size={18} aria-hidden />
+                </Link>
+                <Link
+                  href="/transparencia"
+                  className="inline-flex items-center gap-2 rounded-full border border-white/40 px-6 py-3.5 font-bold transition-colors hover:bg-white/10"
+                >
+                  Ver transparencia
+                </Link>
+              </div>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+    </>
   );
 }
