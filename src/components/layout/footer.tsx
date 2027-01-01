@@ -10,15 +10,13 @@ export function Footer() {
     <footer className="bg-pine text-white">
       <div className="mx-auto grid max-w-7xl gap-12 px-4 py-14 sm:px-6 lg:grid-cols-[1.4fr_1fr_1fr] lg:px-8">
         <div>
-          <div className="inline-block rounded-2xl bg-white p-3">
-            <Image
-              src="/logos/logo-horizontal.png"
-              alt="Fundación Vive Amazonía"
-              width={1400}
-              height={485}
-              className="h-16 w-auto"
-            />
-          </div>
+          <Image
+            src="/logos/logo-horizontal.png"
+            alt="Fundación Vive Amazonía"
+            width={1400}
+            height={485}
+            className="h-16 w-auto"
+          />
           <p className="mt-5 max-w-md text-sm leading-relaxed text-white/70">
             {foundation.tagline}. {foundation.mission}
           </p>
