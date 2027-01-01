@@ -74,6 +74,7 @@ export default function HomePage() {
                   alt="Vista aérea de un río serpenteante entre la selva amazónica"
                   width={1280}
                   height={786}
+                  sizes="(max-width: 1024px) 90vw, 560px"
                   priority
                   className="aspect-[4/3] w-full object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-[1.04] sm:aspect-[16/11]"
                 />
