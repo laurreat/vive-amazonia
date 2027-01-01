@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { Compass, Eye, HeartHandshake, Target } from "lucide-react";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { Reveal } from "@/components/ui/reveal";
@@ -12,13 +13,24 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
-      <Reveal>
-        <SectionHeading
-          eyebrow="Nosotros"
-          title={`Somos ${foundation.name}`}
-          description={`${foundation.purpose} La Fundación está inscrita en Florencia, Caquetá, desde ${foundation.founded} (NIT ${foundation.nit}), con duración indefinida.`}
-        />
-      </Reveal>
+      <div className="grid items-center gap-10 lg:grid-cols-[1.5fr_1fr]">
+        <Reveal>
+          <SectionHeading
+            eyebrow="Nosotros"
+            title={`Somos ${foundation.name}`}
+            description={`${foundation.purpose} La Fundación está inscrita en Florencia, Caquetá, desde ${foundation.founded} (NIT ${foundation.nit}), con duración indefinida.`}
+          />
+        </Reveal>
+        <Reveal delay={0.1}>
+          <Image
+            src="/logos/logo-vertical.png"
+            alt="Isotipo y palabra marca de la Fundación Vive Amazonía"
+            width={900}
+            height={871}
+            className="mx-auto w-full max-w-xs"
+          />
+        </Reveal>
+      </div>
 
       <div className="mt-14 grid gap-6 md:grid-cols-2">
         <Reveal>

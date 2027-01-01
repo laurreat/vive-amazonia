@@ -17,12 +17,12 @@ export function Header() {
       <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         <Link href="/" aria-label="Fundación Vive Amazonía — Inicio" className="shrink-0">
           <Image
-            src="/logos/logo-horizontal-transparente.png"
+            src="/logos/logo-horizontal.png"
             alt="Fundación Vive Amazonía"
-            width={2172}
-            height={724}
+            width={1400}
+            height={485}
             priority
-            className="h-11 w-auto sm:h-12"
+            className="h-12 w-auto sm:h-14"
           />
         </Link>
 

@@ -25,13 +25,20 @@ export const metadata: Metadata = {
     template: `%s | ${foundation.name}`,
   },
   description: foundation.mission,
+  icons: {
+    icon: [
+      { url: "/logos/isotipo.svg", type: "image/svg+xml" },
+      { url: "/logos/isotipo.png", type: "image/png" },
+    ],
+    apple: "/logos/isotipo.png",
+  },
   openGraph: {
     type: "website",
     locale: "es_CO",
     siteName: foundation.name,
     title: `${foundation.name} — ${foundation.tagline}`,
     description: foundation.mission,
-    images: [{ url: "/logos/logo-horizontal-blanco.png", width: 2172, height: 724, alt: foundation.name }],
+    images: [{ url: "/logos/logo-horizontal.png", width: 1400, height: 485, alt: foundation.name }],
   },
   robots: { index: true, follow: true },
 };
