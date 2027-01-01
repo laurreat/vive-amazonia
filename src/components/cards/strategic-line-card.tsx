@@ -24,7 +24,7 @@ export function StrategicLineCard({ line, index }: { line: StrategicLine; index:
         <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-deep text-white transition-colors group-hover:bg-amazon">
           <Icon size={24} aria-hidden />
         </span>
-        <span className="font-display text-4xl font-extrabold text-sand" aria-hidden>
+        <span className="font-display text-4xl font-extrabold text-amazon/35" aria-hidden>
           {String(index + 1).padStart(2, "0")}
         </span>
       </div>
